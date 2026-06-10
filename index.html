@@ -3,125 +3,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About My Family - Writing Exercise</title>
+<title>Advanced Speaking Task - TEDx Talk Analysis</title>
 
 <style>
-body{
-    font-family: Arial, sans-serif;
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-    background:#f4f6f9;
-}
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 30px;
+        line-height: 1.6;
+    }
 
-.container{
-    background:white;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
-}
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
 
-h1,h2{
-    color:#2c3e50;
-}
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+    }
 
-textarea{
-    width:100%;
-    min-height:120px;
-    padding:10px;
-    margin-top:10px;
-}
+    h2 {
+        color: #34495e;
+        margin-top: 30px;
+    }
 
-input{
-    padding:8px;
-    margin:5px;
-}
+    .box {
+        background-color: #eef5ff;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+    }
 
-button{
-    background:#3498db;
-    color:white;
-    border:none;
-    padding:12px 20px;
-    border-radius:5px;
-    cursor:pointer;
-}
+    iframe {
+        width: 100%;
+        max-width: 800px;
+        height: 450px;
+        border: none;
+        border-radius: 10px;
+        display: block;
+        margin: auto;
+    }
 
-button:hover{
-    background:#2980b9;
-}
+    textarea {
+        width: 100%;
+        min-height: 180px;
+        padding: 12px;
+        box-sizing: border-box;
+        font-size: 15px;
+        resize: vertical;
+    }
 
-.correct{
-    color:green;
-    font-weight:bold;
-}
+    button {
+        margin-top: 15px;
+        padding: 12px 24px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
 
-.wrong{
-    color:red;
-    font-weight:bold;
-}
+    button:hover {
+        background-color: #2980b9;
+    }
+
+    .timer {
+        text-align: center;
+        font-size: 40px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin: 20px 0;
+    }
+
+    .feedback {
+        margin-top: 25px;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+    }
+
+    .success {
+        color: green;
+        font-weight: bold;
+    }
+
+    .warning {
+        color: red;
+        font-weight: bold;
+    }
+
+    .counter {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    table, th, td {
+        border: 1px solid #ccc;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+    }
 </style>
 </head>
+
 <body>
 
 <div class="container">
 
-<hr>
+    <h1>ADVANCED SPEAKING TASK</h1>
 
-<h2>Part A: Fill in the blanks</h2>
+    <h2>TEDx Talk Analysis Presentation</h2>
 
-<p>1. Kelly lives in
-<input id="q1"></p>
+    <p><strong>Video:</strong> How to Sound Smart in Your TEDx Talk – Will Stephen</p>
 
-<p>2. Kelly's mother's name is
-<input id="q2"></p>
+    <iframe
+        src="https://www.youtube.com/embed/8S0FDjFBj8o"
+        allowfullscreen>
+    </iframe>
 
-<p>3. Kelly's father works in a
-<input id="q3"></p>
+    <p style="text-align:center;">
+        <a href="https://youtu.be/8S0FDjFBj8o?si=5idf0eijSnIyJFq-"
+           target="_blank">
+           Open Video on YouTube
+        </a>
+    </p>
 
-<p>4. Kelly's sister loves listening to
-<input id="q4"></p>
+    <div class="box">
 
-<p>5. Brandy is a pet
-<input id="q5"></p>
+        <h2>Instructions</h2>
 
-<button onclick="checkAnswers()">Check Answers</button>
+        <p>
+            Watch the TEDx Talk carefully. Then, prepare and deliver
+            a <strong>5–6 minute presentation</strong>.
+            You may use brief notes, but do not read your speech
+            word for word.
+        </p>
 
-<p id="result"></p>
+    </div>
 
-<hr>
+    <h2>Speaking Task</h2>
 
-<h2>Part B: Write About Your Family</h2>
+    <p>In your presentation, you should:</p>
 
-<p>Write 5–8 sentences about your family.</p>
+    <ol>
+        <li>Summarize the main idea of the TEDx Talk.</li>
+        <li>Identify and explain at least three speaking techniques used by the speaker to engage the audience.</li>
+        <li>Discuss whether confident delivery can sometimes be more persuasive than meaningful content.</li>
+        <li>Support your opinion with examples or personal experiences.</li>
+        <li>Conclude by explaining what lesson you learned about becoming an effective speaker.</li>
+    </ol>
 
-<textarea placeholder="My name is..."></textarea>
+    <h2>Preparation Notes</h2>
+
+    <textarea id="notes"
+    placeholder="Write your presentation notes here..."></textarea>
+
+    <div class="counter">
+        Word Count: <span id="wordCount">0</span>
+    </div>
+
+    <button onclick="checkPresentation()">
+        Check Presentation Content
+    </button>
+
+    <div class="feedback" id="feedback"></div>
+
+    <h2>Presentation Timer (6 Minutes)</h2>
+
+    <div class="timer" id="timer">06:00</div>
+
+    <button onclick="startTimer()">Start Timer</button>
+    <button onclick="resetTimer()">Reset Timer</button>
+
+    <h2>Presentation Requirements</h2>
+
+    <ul>
+        <li><strong>Time:</strong> 5–6 minutes</li>
+        <li><strong>Format:</strong> Individual presentation</li>
+        <li><strong>Preparation:</strong> Brief notes only</li>
+        <li><strong>Visual Aids:</strong> Optional</li>
+    </ul>
+
+    <h2>Assessment Criteria</h2>
+
+    <table>
+
+        <tr>
+            <th>Criteria</th>
+            <th>Excellent (4)</th>
+            <th>Good (3)</th>
+            <th>Fair (2)</th>
+            <th>Needs Improvement (1)</th>
+        </tr>
+
+        <tr>
+            <td>Fluency and Confidence</td>
+            <td>Speaks smoothly and confidently</td>
+            <td>Minor hesitation</td>
+            <td>Frequent pauses</td>
+            <td>Difficult to maintain speech</td>
+        </tr>
+
+        <tr>
+            <td>Pronunciation</td>
+            <td>Clear and natural</td>
+            <td>Mostly understandable</td>
+            <td>Some unclear pronunciation</td>
+            <td>Often difficult to understand</td>
+        </tr>
+
+        <tr>
+            <td>Grammar Accuracy</td>
+            <td>Accurate use of complex structures</td>
+            <td>Minor errors</td>
+            <td>Several errors</td>
+            <td>Errors interfere with meaning</td>
+        </tr>
+
+        <tr>
+            <td>Vocabulary Range</td>
+            <td>Wide and precise vocabulary</td>
+            <td>Adequate vocabulary</td>
+            <td>Limited vocabulary</td>
+            <td>Very basic vocabulary</td>
+        </tr>
+
+        <tr>
+            <td>Content Development and Critical Thinking</td>
+            <td>Insightful and well-supported ideas</td>
+            <td>Relevant ideas with support</td>
+            <td>Limited analysis</td>
+            <td>Incomplete response</td>
+        </tr>
+
+        <tr>
+            <td>Organization and Coherence</td>
+            <td>Logical and well-organized</td>
+            <td>Generally organized</td>
+            <td>Some organizational problems</td>
+            <td>Lacks clear structure</td>
+        </tr>
+
+    </table>
 
 </div>
 
 <script>
-function checkAnswers(){
 
-let score = 0;
+const notes = document.getElementById("notes");
+const counter = document.getElementById("wordCount");
 
-const answers = {
-q1:"california",
-q2:"carmen",
-q3:"bank",
-q4:"music",
-q5:"dog"
-};
+notes.addEventListener("input", function() {
 
-for(let id in answers){
-let user = document.getElementById(id).value.trim().toLowerCase();
+    const words = notes.value
+        .trim()
+        .split(/\s+/)
+        .filter(word => word !== "");
 
-if(user === answers[id]){
-score++;
+    counter.textContent =
+        notes.value.trim() === "" ? 0 : words.length;
+});
+
+function checkPresentation() {
+
+    const text = notes.value.toLowerCase();
+
+    const criteria = [
+
+        {
+            keywords: ["main idea", "message", "tedx talk"],
+            label: "Summary of the TEDx Talk"
+        },
+
+        {
+            keywords: ["eye contact", "humor", "gestures", "pause", "storytelling", "tone", "body language"],
+            label: "Speaking techniques"
+        },
+
+        {
+            keywords: ["confident delivery", "persuasive", "meaningful content", "opinion"],
+            label: "Discussion of confidence vs content"
+        },
+
+        {
+            keywords: ["example", "experience", "for instance"],
+            label: "Examples or personal experiences"
+        },
+
+        {
+            keywords: ["lesson", "learned", "effective speaker"],
+            label: "Conclusion and lesson learned"
+        }
+
+    ];
+
+    let feedback = "<h3>Presentation Checklist</h3><ul>";
+
+    criteria.forEach(item => {
+
+        const found = item.keywords.some(keyword =>
+            text.includes(keyword)
+        );
+
+        if (found) {
+
+            feedback += `
+                <li class="success">
+                    ✓ ${item.label} included.
+                </li>`;
+
+        } else {
+
+            feedback += `
+                <li class="warning">
+                    ✗ Add information about: ${item.label}.
+                </li>`;
+        }
+    });
+
+    feedback += "</ul>";
+
+    document.getElementById("feedback").innerHTML =
+        feedback;
 }
+
+/* TIMER */
+
+let totalSeconds = 360;
+let timer;
+
+function startTimer() {
+
+    clearInterval(timer);
+
+    timer = setInterval(function() {
+
+        let minutes = Math.floor(totalSeconds / 60);
+        let seconds = totalSeconds % 60;
+
+        document.getElementById("timer").textContent =
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(seconds).padStart(2, "0");
+
+        totalSeconds--;
+
+        if (totalSeconds < 0) {
+
+            clearInterval(timer);
+
+            document.getElementById("timer").textContent =
+                "Time's Up!";
+        }
+
+    }, 1000);
 }
 
-document.getElementById("result").innerHTML =
-"You got " + score + " out of 5 correct!";
+function resetTimer() {
+
+    clearInterval(timer);
+
+    totalSeconds = 360;
+
+    document.getElementById("timer").textContent =
+        "06:00";
 }
+
 </script>
 
 </body>
